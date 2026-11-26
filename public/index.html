@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexora Games — Play Beyond Limits</title>
+  <meta name="description" content="Discover, explore and download the best PC and Android games from Nexora Games. Free downloads, latest versions, game reviews and more.">
+  <meta property="og:title" content="Nexora Games — Play Beyond Limits">
+  <meta property="og:description" content="Discover and download the best PC and Android games. Free, fast, direct downloads.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#7c3aed">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Particle canvas background -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="top" id="top-nav">
+    <a class="logo" href="/" aria-label="Nexora Games home" id="site-logo">
+      <!-- Logo injected by common.js -->
+    </a>
+
+    <nav class="nav" aria-label="Platform filter">
+      <button class="nav-btn is-on" data-platform="">All</button>
+      <button class="nav-btn" data-platform="pc">PC</button>
+      <button class="nav-btn" data-platform="android">Android</button>
+    </nav>
+
+    <label class="search">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <span class="sr">Search games</span>
+      <input id="q" type="search" placeholder="Search games…" autocomplete="off">
+    </label>
+
+    <a class="nav-admin" href="/admin" aria-label="Admin panel">
+      <span>⚙</span> Manage
+    </a>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-deco hero-deco-1" aria-hidden="true"></div>
+      <div class="hero-deco hero-deco-2" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <!-- Left copy -->
+        <div class="hero-copy animate-fade-up">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot"></span>
+            Next-Gen Gaming Hub
+          </div>
+
+          <h1>
+            Play<br>
+            <span class="line-gradient">Beyond</span>
+            Limits.
+          </h1>
+
+          <p class="hero-desc">
+            Discover hand-picked games, check screenshots and version details,
+            then download straight to your PC or Android — fast, free, and direct.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="goPc">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              Browse PC Games
+            </button>
+            <button class="btn btn-outline" id="goAndroid">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 16a7 7 0 0114 0v1H5v-1zM15.5 6.5L17 5M8.5 6.5L7 5M12 3v2M9 16v4M15 16v4"/></svg>
+              Android APKs
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-num" id="stat-games" data-target="0">0</span>
+              <span class="stat-label">Games Listed</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num" id="stat-downloads" data-target="0">0</span>
+              <span class="stat-label">Downloads</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">∞</span>
+              <span class="stat-label">Adventures</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right spotlight -->
+        <div class="hero-spotlight" id="hero-spotlight-wrap">
+          <div class="spotlight-frame" id="spotlight" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TICKER ============ -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker" id="ticker">
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Action</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Adventure</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Racing</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Strategy</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Puzzle</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Sports</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Casual</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> PC &amp; Android</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Free Downloads</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Direct Links</span>
+        <!-- duplicate for seamless loop -->
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Action</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Adventure</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Racing</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Strategy</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Puzzle</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Sports</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Casual</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> PC &amp; Android</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Free Downloads</span>
+        <span class="ticker-item"><span class="ticker-sep">◆</span> Direct Links</span>
+      </div>
+    </div>
+
+    <!-- ============ STATS BAR ============ -->
+    <div class="stats-bar">
+      <div class="stats-bar-inner">
+        <div class="stat-item">
+          <div class="stat-icon stat-icon-cyan" aria-hidden="true">🎮</div>
+          <div class="stat-info">
+            <span class="stat-value" id="sbar-games">—</span>
+            <span class="stat-key">Games Available</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon stat-icon-purple" aria-hidden="true">📥</div>
+          <div class="stat-info">
+            <span class="stat-value" id="sbar-downloads">—</span>
+            <span class="stat-key">Total Downloads</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon stat-icon-pink" aria-hidden="true">🏆</div>
+          <div class="stat-info">
+            <span class="stat-value" id="sbar-genres">—</span>
+            <span class="stat-key">Genres</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon stat-icon-gold" aria-hidden="true">⭐</div>
+          <div class="stat-info">
+            <span class="stat-value">Free</span>
+            <span class="stat-key">Always Free</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ GAME LIBRARY ============ -->
+    <section class="browse" id="browse" aria-labelledby="library-title">
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="section-label">Game Library</div>
+          <h2 class="section-title" id="library-title" id="listTitle">All Games</h2>
+        </div>
+        <div class="controls">
+          <label for="sort">
+            <span class="sr">Sort by</span>
+            <select id="sort" aria-label="Sort games">
+              <option value="newest">Newest First</option>
+              <option value="popular">Most Downloaded</option>
+              <option value="rating">Top Rated</option>
+              <option value="title">A to Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Genre chip filters -->
+      <div class="genre-chips" id="genre-chips" role="group" aria-label="Filter by genre">
+        <button class="chip active" data-genre="">All Genres</button>
+      </div>
+
+      <p id="count" class="count-line" aria-live="polite"></p>
+
+      <!-- Game grid -->
+      <div id="grid" class="grid" role="list" aria-label="Games"></div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <a class="logo" href="/" aria-label="Nexora Games" id="foot-logo"></a>
+        <p>Nexora Games brings the best PC and Android game discovery and downloads together in one place. Download only from links published on this page.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer navigation">
+        <a href="/">Home</a>
+        <a href="#browse">Game Library</a>
+        <a href="/admin">Manage Games</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 Nexora Games. All rights reserved.</span>
+      <span>Android may ask you to allow installs from unknown sources.</span>
+    </div>
+  </footer>
+
+  <!-- ============ DETAIL MODAL ============ -->
+  <dialog id="detail" class="detail" aria-label="Game details"></dialog>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
